@@ -19,11 +19,6 @@ jobs:
         uses: helm/kind-action@v1.10.0
         with:
           cluster_name: test-cluster
-          config: |
-            kind: Cluster
-            apiVersion: kind.x-k8s.io/v1alpha4
-            nodes:
-            - role: control-plane
       
       # Build and load Docker image into kind cluster
       - name: Build and load Docker image
