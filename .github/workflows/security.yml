@@ -29,13 +29,14 @@ jobs:
   semgrep:
     name: Semgrep (SAST)
     runs-on: ubuntu-latest
+    # semgrep-action@v1 is deprecated and ships a Semgrep that rejects current
+    # rule severities; run the official image directly instead.
+    container:
+      image: semgrep/semgrep
     steps:
       - uses: actions/checkout@v4
       - name: Run Semgrep (SARIF)
-        uses: semgrep/semgrep-action@v1
-        with:
-          config: p/ci
-          generateSarif: "1"
+        run: semgrep scan --config p/ci --sarif --output semgrep.sarif
       - name: Upload SARIF
         uses: github/codeql-action/upload-sarif@v3
         with:
@@ -51,6 +52,7 @@ jobs:
       - name: Run gitleaks
         uses: gitleaks/gitleaks-action@v2
         env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITLEAKS_ENABLE_UPLOAD_ARTIFACT: "false"
 
   dependency_review:
