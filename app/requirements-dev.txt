@@ -7,4 +7,4 @@ cyclonedx-bom==9.0.2
 # lowest allowed version, so set floors at the first patched releases.
 certifi>=2026.10.18
 idna>=3.15
-pip>=26.2.2
+pip>=26.3
