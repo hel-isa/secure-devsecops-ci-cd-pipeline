@@ -1,4 +1,10 @@
-pytest==8.2.2
-ruff==0.5.7
-pip-audit==2.7.3
-cyclonedx-bom==4.5.0
+pytest==9.2.0
+ruff==0.17.7
+pip-audit==2.10.1
+cyclonedx-bom==9.0.2
+
+# Transitive floors. OSV-Scanner resolves unpinned transitive deps to the
+# lowest allowed version, so set floors at the first patched releases.
+certifi>=2026.10.18
+pip>=26.3.1
+idna>=3.22
