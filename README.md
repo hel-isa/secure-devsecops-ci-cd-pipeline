@@ -1,6 +1,27 @@
 # secure-devsecops-ci-cd-pipeline
 
-An AppSec-focused GitHub portfolio project that demonstrates how to build a **secure CI/CD pipeline** with multiple security gates, SBOM generation, and supply-chain controls — suitable as a reference repo for job interviews.
+[![CI](https://github.com/hel-isa/secure-devsecops-ci-cd-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/hel-isa/secure-devsecops-ci-cd-pipeline/actions/workflows/ci.yml)
+[![Security](https://github.com/hel-isa/secure-devsecops-ci-cd-pipeline/actions/workflows/security.yml/badge.svg)](https://github.com/hel-isa/secure-devsecops-ci-cd-pipeline/actions/workflows/security.yml)
+
+A reference **secure CI/CD pipeline**: every security gate a modern application team needs (SAST, secrets, dependencies, IaC, containers, SBOM) wired into GitHub Actions around a small, deliberately hardened sample app.
+
+## Why this exists
+Most teams add security scanners one at a time, each with its own config, output and blocking rule, and nobody can say what a pull request is actually checked for. This repo shows the end state in one place: which control catches which class of risk, where it runs, and what blocks a merge. It doubles as a template to copy controls from and as the threat model those controls answer to ([THREAT_MODEL.md](THREAT_MODEL.md)).
+
+## Pipeline at a glance
+
+```mermaid
+flowchart LR
+    PR[Pull request] --> T[Build, test, lint]
+    PR --> S[SAST: CodeQL + Semgrep]
+    PR --> G[Secrets: Gitleaks]
+    PR --> D[Dependencies: dependency-review,<br/>OSV-Scanner, pip-audit]
+    PR --> I[IaC: Checkov]
+    PR --> C[Container: Trivy + Grype]
+    C --> B[SBOM: CycloneDX]
+    S & G & D & I & C --> R[SARIF to GitHub code scanning]
+    T & S & G & D & I & C --> M{Merge allowed?}
+```
 
 ## What this repo showcases
 
